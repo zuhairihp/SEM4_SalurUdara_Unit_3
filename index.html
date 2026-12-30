@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misi salur udara</title>
+<meta name="claude:search" content="Permainan pembelajaran interaktif Bahasa Melayu tentang penyelenggaraan sistem salur udara HVAC. Pelajar menyusun langkah LOTO, melabel komponen pada model 3D salur udara yang boleh dipusing dan dizum, mengasingkan tugas pencegahan dan baik pulih, serta memadankan bahaya dengan kawalan, kemudian melihat skor akhir. Setiap aktiviti ada halamannya sendiri dengan butang Kembali dan Seterusnya. Gaya pelan biru. Kuiz, latihan, seret dan lepas, drag and drop, ducting.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:dark;--bg:#0f4675;--deep:#0a3358;--line:#8fc1e6;--ink:#fff;--soft:#d3e6f5;--y:#ffd22e;--o:#ff8a3c;--g:#7be0a6;
+margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Roboto,Arial,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px)}p{margin:0;max-width:66ch}
+.w{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+button,input{font:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:6px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.main{background:var(--y);color:#12263a;font-weight:700;padding:10px 20px}
+.ghost{background:none;color:var(--ink);border:1.5px solid var(--line);padding:8px 16px}
+svg{display:block;width:100%;height:auto}svg text{font-family:Roboto,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:none}[hidden]{display:none!important}
+.pager{position:sticky;bottom:0;z-index:5;margin-top:auto;background:var(--deep);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pager .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.pager span{color:var(--soft);font-size:15px;text-align:center;line-height:1.3}.pager button{flex:none;font-weight:700}
+.pager .main:disabled{background:#ffffff26;color:#d3e6f5;cursor:not-allowed}
+h2:focus,h1:focus{outline:none}
+header{background:linear-gradient(#8fc1e61a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#8fc1e61a 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+header .w{padding-block:clamp(20px,3vw,40px);display:grid;gap:18px 40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+h1{font-size:clamp(36px,5vw,52px);margin-bottom:12px}
+header p+p{margin-top:12px}#status{color:var(--y);font-weight:500}
+@media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:s 1.6s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.air path{animation:a 1.5s ease-in-out infinite}@keyframes a{0%,100%{opacity:.35}50%{opacity:1}}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep)}
+.bar .w{display:flex;align-items:center;gap:8px;padding-block:8px}
+.bar button{background:none;border:0;border-radius:0;flex:1;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;text-align:center;padding:9px 4px;border-bottom:4px solid #ffffff38}
+.bar button.now{border-color:var(--y);color:#fff}.bar button.ok{border-color:var(--g);color:#fff}
+.bar b{white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar button span{display:none}}html{scroll-padding-top:76px}
+</style>
+<header><div class="w"><div>
+<h1 tabindex="-1">Misi salur udara</h1>
+<p>Aduan masuk dari bilik kuliah: bilik tidak cukup sejuk dan salur berbunyi. Anda juruteknik bertugas. Tekan Mula dan selesaikan empat aktiviti untuk memulihkan aliran udara.</p>
+<p id="status" aria-live="polite"></p></div>
+<div id="scene"></div></div></header>
+<nav class="bar" aria-label="Kemajuan"><div class="w" id="nav"></div></nav>
+
+<style>
+section{padding-block:clamp(22px,3vw,40px)}
+section>.w>p{color:var(--soft);margin-top:8px}
+.msg{max-width:none;padding:10px max(16px,3vw);font-weight:500;text-align:center;background:#fff;color:#12263a}.msg:empty{display:none}
+.msg.good{background:var(--g)}.msg.bad{background:#ffc09a}
+.body{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.chip{background:#fff;color:#12263a;font-weight:500;padding:10px 16px;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #072540}
+.chip.long{touch-action:pan-y}
+.chip.sel{background:var(--y)}.chip.drag{position:relative;z-index:9;pointer-events:none;opacity:.92}
+.shake{animation:k .35s}@keyframes k{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.two{display:grid;gap:22px 32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.lab{grid-template-columns:minmax(0,13fr) minmax(0,6fr)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:14px;align-items:center;min-height:52px;padding:8px 14px;background:var(--deep);border-radius:6px}
+.steps b{font:800 26px "Roboto Condensed",sans-serif;color:var(--y);width:20px}
+.steps li.e{background:none;outline:1.5px dashed #8fc1e6aa;outline-offset:-1.5px;color:var(--soft)}
+.map{position:relative;background:var(--deep);border-radius:8px}
+.spot{position:absolute;width:clamp(38px,5vw,48px);min-height:0;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--y);color:#12263a;font-weight:700;font-size:18px;padding:0}
+.spot::after{content:"";position:absolute;inset:-4px}
+.stage{border-radius:8px;overflow:hidden;background:var(--deep);display:flex;flex-direction:column}
+.view{position:relative;height:clamp(320px,38vw,500px);overflow:hidden;background:linear-gradient(#f2f5f7,#aebbc5)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.view canvas:active{cursor:grabbing}.view canvas:focus-visible{outline-offset:-4px;outline-color:#12263a}
+.lead{position:absolute;inset:0;height:100%;pointer-events:none}.lead path{stroke:#12263a;stroke-width:1.5}.lead circle{fill:#12263a;stroke:#fff;stroke-width:1.5}
+.stage .spot{width:36px;font-size:17px;box-shadow:0 0 0 2px #12263a}.stage .spot.named{width:auto;aspect-ratio:auto;border-radius:5px;padding:4px 8px;font-size:14px;line-height:1.2;white-space:nowrap}
+.hud{position:absolute;inset:10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}.hud>*{pointer-events:auto;max-width:100%}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px 14px;border-radius:6px;background:#fffffff0;color:#12263a;font-size:16px;line-height:1.35;box-shadow:0 2px 10px #0a33584d}
+.info.good{background:var(--g)}.info.bad{background:#ffc09a}
+.info button{background:#12263a;color:#fff;font-weight:500;padding:8px 14px}
+.tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.tools button{flex:none;background:#0a3358d9;color:#fff;font-size:15px;font-weight:500;padding:8px 13px}.tools [aria-pressed=true]{background:#fff;color:#12263a}
+.hud .chips{margin-top:auto;align-self:center;justify-content:center;gap:8px}.hud .chips:empty{display:none}
+.hud .chip{box-shadow:0 3px 12px #0a335873;border-radius:22px}
+@media(max-width:600px){.hud .chip{font-size:15px;padding:8px 13px}.hud .chips{gap:7px 6px}.info{font-size:15px}}
+.stage.max{position:fixed;inset:0;z-index:50;border-radius:0}
+.fill main,.fill #a2,.fill #a2 .w,.fill #a2 .body,.fill .stage{flex:1;display:flex;flex-direction:column}
+.fill #a2,.fill #a2 .w{padding:0;margin:0;max-width:none;width:100%}.fill #a2 .body{margin:0}.fill .stage{border-radius:0}.fill .view,.max .view{flex:1;height:auto;min-height:400px}.max .view{min-height:0}
+.fill #a2 h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fill #a2 .w>p{display:none}
+.found button{display:block;text-align:left;background:none;color:#fff;padding:4px 0;width:100%}
+.spot.ok{background:var(--g)}
+.arm .t:not(.ok){outline:3px solid #fff;outline-offset:2px}
+.found{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:16px}
+.found li{display:flex;gap:10px}.found b:first-child{color:var(--g);width:18px;flex:none}
+.bin{width:100%;border-radius:8px;padding:16px;min-height:190px;text-align:left;color:#fff;background:#17639f;display:flex;flex-direction:column;justify-content:start;gap:6px}
+.bin.r{background:#9a4310}.bin strong{font:800 24px/1.1 "Roboto Condensed",sans-serif}
+.bin i{font-style:normal;background:#ffffff26;border-radius:4px;padding:6px 10px}
+.haz{display:grid;gap:10px}
+.haz button{width:100%;text-align:left;background:var(--deep);color:#fff;padding:14px 16px;border:1.5px solid #8fc1e688}
+.haz strong{display:block;font:800 22px/1.15 "Roboto Condensed",sans-serif;color:var(--y)}
+.haz .ok{border-color:var(--g)}.haz em{font-style:normal;display:block;margin-top:8px;color:var(--g)}
+.next{margin-top:18px}
+#end{background:var(--y);color:#12263a;border:0}
+#end .w>p{color:inherit}#end :focus-visible{outline-color:#12263a}
+.sc{display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:18px}#after{order:9;grid-column:1/-1;background:var(--bg);border-radius:8px;padding:12px;max-width:640px}
+@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(72px,12vw,120px)/.95 "Roboto Condensed",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:14px;font-weight:500}
+.row div{grid-column:1/-1;height:12px;background:#12263a2b}.row div i{display:block;height:100%;background:#12263a}
+#end label{display:block;font-weight:700;margin-top:14px}
+#end input{display:block;width:100%;min-height:46px;background:#fff;color:#12263a;border:1.5px solid #12263a;border-radius:6px;padding:8px 12px;color-scheme:light}
+#end button{background:#12263a;color:#fff;font-weight:700;padding:10px 20px;margin-top:20px}
+footer{padding-block:24px 40px;color:var(--soft);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+</style>
+<main>
+<section id="a1"><div class="w"><h2 tabindex="-1">1. Kunci kuasa sebelum buka salur</h2><p>Tekan langkah LOTO mengikut urutan yang betul.</p><div class="body"></div></div></section>
+<section id="a2"><div class="w"><h2 tabindex="-1">2. Kenal pasti komponen salur</h2><p>Pusing model untuk melihat dari semua arah. Tekan nombor untuk melihat dekat, kemudian seret nama ke nombor yang betul atau tekan nama dan nombor.</p><div class="body"></div></div></section>
+<section id="a3"><div class="w"><h2 tabindex="-1">3. Pencegahan atau baik pulih?</h2><p>Masukkan setiap tugas ke dalam strategi yang betul.</p><div class="body"></div></div></section>
+<section id="a4"><div class="w"><h2 tabindex="-1">4. Padankan bahaya dengan kawalan</h2><p>Tekan satu kawalan, kemudian tekan bahaya yang dikawalnya.</p><div class="body"></div></div></section>
+<section id="end" hidden><div class="w"><h2 tabindex="-1">Misi selesai</h2><p id="verdict"></p><div class="sc"><div id="after"></div><div><div class="big" id="tot"></div><p>jawapan betul pada cubaan pertama</p><label for="nama">Nama pelajar</label><input id="nama" autocomplete="off"><label for="kelas">Kelas</label><input id="kelas" autocomplete="off"></div><div><div id="rows"></div><p id="weak"></p><button id="again">Main semula</button></div></div></div></section>
+</main>
+<footer><div class="w"><span>Unit 3: Penyelenggaraan Sistem Salur Udara, Set 1. Paparan aliran udara ialah ilustrasi.</span><button class="ghost" id="open">Pengajar: buka semua aktiviti</button><button class="ghost" id="reset">Mula semula</button></div></footer>
+<div class="pager"><p id="fb" class="msg" aria-live="polite"></p><div class="w"><button class="ghost" id="bk">Kembali</button><span id="pn" aria-live="polite"></span><button class="main" id="nx"></button></div></div>
+
+<script>
+// Model 3D salur udara. Paparan hanya dilukis semula apabila sesuatu berubah.
+function buildDuct(T,items,onTap){
+ if(T.ColorManagement)T.ColorManagement.legacyMode=false;
+ const W=.6,H=.4,el=document.createElement('div');el.className='stage';
+ el.innerHTML='<div class="view"><svg class="lead" aria-hidden="true"></svg><div class="spots"></div><div class="hud"><div class="info" aria-live="polite"></div><div class="tools"></div><div class="chips"></div></div></div>';
+ const view=el.querySelector('.view'),lead=el.querySelector('.lead'),spots=el.querySelector('.spots'),info=el.querySelector('.info'),tools=el.querySelector('.tools'),chips=el.querySelector('.chips');
+ const R=new T.WebGLRenderer({antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.66;
+ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+ const cv=R.domElement;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Model 3D sistem salur udara. Guna kekunci anak panah untuk memusing.');view.prepend(cv);
+ const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,120);
+ const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose();
+ const sun=new T.DirectionalLight(0xfff6ea,2.6);sun.position.set(-3.5,6,5);sun.target.position.set(-.6,0,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;sun.shadow.normalBias=.015;
+ Object.assign(sun.shadow.camera,{left:-4.2,right:4.2,top:3.5,bottom:-3.5,near:1,far:15});S.add(sun,sun.target);
+
+ // Tekstur dijana dalam pelayar, tiada gambar untuk dimuat turun
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const tex=(n,f,rep,color)=>{const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;if(color)t.encoding=T.sRGBEncoding;return t};
+ const spangle=(lo,hi)=>(g,n)=>{g.fillStyle=`rgb(${hi},${hi},${hi})`;g.fillRect(0,0,n,n);for(let i=0;i<3200;i++){const x=rnd()*n,y=rnd()*n,r=5+rnd()*12,v=lo+rnd()*(hi-lo)|0,a=rnd()*6;g.fillStyle=`rgb(${v},${v+1},${v+3})`;for(const ox of[0,-n,n])for(const oy of[0,-n,n]){if(x+ox<-30||x+ox>n+30||y+oy<-30||y+oy>n+30)continue;g.beginPath();for(let k=0;k<6;k++){const q=a+k*1.047,s=r*(.6+((i*7+k*13)%10)/18);g.lineTo(x+ox+Math.cos(q)*s,y+oy+Math.sin(q)*s)}g.fill()}}};
+ const grain=(base,sp,cnt,sz)=>(g,n)=>{g.fillStyle=`rgb(${base})`;g.fillRect(0,0,n,n);for(let i=0;i<cnt;i++){const v=(rnd()-.5)*sp;g.fillStyle=v>0?`rgba(255,255,255,${v})`:`rgba(0,0,0,${-v})`;g.fillRect(rnd()*n,rnd()*n,sz*rnd()+1,sz*rnd()+1)}};
+ const brick=(g,n)=>{g.fillStyle='#b9b2a8';g.fillRect(0,0,n,n);const h=n/8,w=n/4;for(let r=0;r<8;r++)for(let c=-1;c<4;c++){const v=rnd()*24|0;g.fillStyle=`rgb(${150+v},${78+v/2|0},${58+v/2|0})`;g.fillRect(c*w+(r%2?w/2:0)+3,r*h+3,w-6,h-6)}};
+ const foil=(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<260;i++){const x=rnd()*n,y=rnd()*n,a=rnd()*6,l=20+rnd()*60;g.strokeStyle=rnd()>.5?'#ffffff50':'#00000050';g.lineWidth=1+rnd()*4;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}};
+ const M=o=>new T.MeshStandardMaterial(o);
+ const galv=M({map:tex(512,spangle(188,216),1.3,true),roughnessMap:tex(256,spangle(150,205),1.3),metalness:.82,roughness:.62,side:T.DoubleSide});
+ const steel=M({color:0xd3d8dc,metalness:.9,roughness:.36}),dark=M({color:0x33393e,metalness:.55,roughness:.5}),zinc=M({color:0xd9d2b6,metalness:.95,roughness:.28}),
+ paint=M({color:0x3f6f8f,metalness:.25,roughness:.5,side:T.DoubleSide}),motor=M({color:0x2d5f9e,metalness:.35,roughness:.45}),white=M({color:0xf1f2f0,metalness:.1,roughness:.42}),
+ cloth=M({color:0x2b2d30,roughness:.92,bumpMap:tex(256,grain('128,128,128',.9,9000,4),6),bumpScale:.004,side:T.DoubleSide}),rubber=M({color:0x101112,roughness:.9}),
+ wool=M({map:tex(256,grain('226,188,78',.6,7000,5),3,true),roughness:1}),foilM=M({color:0xdfe3e6,metalness:.88,roughness:.34,bumpMap:tex(512,foil,1.5),bumpScale:.012}),
+ tape=M({color:0xf4f6f8,metalness:.9,roughness:.2}),wall=M({map:tex(512,brick,1.4,true),roughness:.95}),conc=M({map:tex(256,grain('168,168,163',.35,5000,5),2,true),roughness:.95}),
+ brass=M({color:0xd29a2e,metalness:.9,roughness:.3}),red=M({color:0xc4281c,roughness:.5}),blue=M({color:0x1668b5,roughness:.6,side:T.DoubleSide}),
+ rod=M({color:0xc6cbcf,metalness:.9,roughness:.35,bumpMap:tex(32,(g,n)=>{g.fillStyle='#fff';g.fillRect(0,0,n,n);g.fillStyle='#000';g.fillRect(0,0,n,n/2)},1),bumpScale:.01});rod.bumpMap.repeat.set(1,60);
+
+ const mesh=(p,g,m,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o};
+ const box=(p,m,w,h,d,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+ const cyl=(p,m,r,l,x,y,z,ax='y',s=16)=>{const o=mesh(p,new T.CylinderGeometry(r,r,l,s),m,x,y,z);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;return o};
+ const rect=(w,h,r=0)=>{const s=new T.Shape(),x=w/2,y=h/2;if(!r){s.moveTo(-x,-y);s.lineTo(x,-y);s.lineTo(x,y);s.lineTo(-x,y);s.closePath();return s}
+  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.absarc(x-r,-y+r,r,-Math.PI/2,0);s.lineTo(x,y-r);s.absarc(x-r,y-r,r,0,Math.PI/2);s.lineTo(-x+r,y);s.absarc(-x+r,y-r,r,Math.PI/2,Math.PI);s.lineTo(-x,-y+r);s.absarc(-x+r,-y+r,r,Math.PI,Math.PI*1.5);return s};
+ // Bingkai segi empat mengelilingi salur (paksi x)
+ const frame=(p,m,x,t,w,h,b,r=0)=>{const s=rect(w+b*2,h+b*2,r);s.holes.push(rect(w,h));const g=new T.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:6});g.rotateY(Math.PI/2);return mesh(p,g,m,x-t/2,0,0)};
+ // Kepingan logam dengan lipatan silang sebenar
+ const shell=(p,x0,x1,lift=.011,skip)=>{const P=[],U=[],y=H/2,z=W/2,F=[[[x0,y,z],[x1,y,z],[x1,y,-z],[x0,y,-z],1,1],[[x0,-y,-z],[x1,-y,-z],[x1,-y,z],[x0,-y,z],1,-1],[[x0,-y,z],[x1,-y,z],[x1,y,z],[x0,y,z],2,1],[[x1,-y,-z],[x0,-y,-z],[x0,y,-z],[x1,y,-z],2,-1]];
+  F.forEach(([a,b,c,d,ax,s],i)=>{if(i===skip)return;const m=[0,1,2].map(k=>(a[k]+b[k]+c[k]+d[k])/4);m[ax]+=lift*s;for(const[u,v]of[[a,b],[b,c],[c,d],[d,a]])for(const q of[u,v,m]){P.push(...q);U.push(q[0],q[ax===1?2:1])}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.computeVertexNormals();return mesh(p,g,galv)};
+ const bolts=[];const mat4=new T.Matrix4();
+ const bolt=(p,x,y,z,ax='x')=>{p.updateMatrixWorld();const m=new T.Matrix4();if(ax==='x')m.makeRotationZ(Math.PI/2);if(ax==='z')m.makeRotationX(Math.PI/2);m.setPosition(x,y,z);bolts.push(m.premultiply(p.matrixWorld))};
+ const joint=(p,x)=>{frame(p,steel,x-.014,.014,W,H,.042);frame(p,steel,x+.014,.014,W,H,.042);frame(p,rubber,x,.014,W,H,.034);
+  for(const y of[-1,1])for(const z of[-1,1])bolt(p,x,y*(H/2+.022),z*(W/2+.022));for(const z of[-.15,.15])for(const y of[-1,1])bolt(p,x,y*(H/2+.022),z);for(const z of[-1,1])bolt(p,x,0,z*(W/2+.022))};
+ const arrow=(p,x,y,z)=>{const s=new T.Shape();[[-.13,-.022],[.03,-.022],[.03,-.06],[.13,0],[.03,.06],[.03,.022],[-.13,.022]].forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));mesh(p,new T.ShapeGeometry(s),blue,x,y,z,false)};
+
+ const A=new T.Group(),B=new T.Group();S.add(A,B);B.position.set(1.55,0,.55);B.rotation.y=-Math.PI/2;S.updateMatrixWorld(true);
+
+ // Kipas empar dengan motor dan tapak
+ {const cx=-3,cy=-.42,s=new T.Shape();s.moveTo(cx+.6,-.2);s.lineTo(cx+.6,.2);s.lineTo(cx,.2);
+  for(let i=0;i<=48;i++){const f=i/48,a=(90+f*310)*Math.PI/180,r=.62-f*.22;s.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}s.closePath();
+  const hole=new T.Path();hole.absarc(cx,cy,.25,0,Math.PI*2,true);s.holes.push(hole);
+  const g=new T.ExtrudeGeometry(s,{depth:.6,bevelEnabled:false,curveSegments:32});mesh(A,g,paint,0,0,-.3);
+  const back=mesh(A,new T.CircleGeometry(.26,32),paint,cx,cy,-.29);back.receiveShadow=false;
+  mesh(A,new T.TorusGeometry(.26,.028,12,40),steel,cx,cy,.31);
+  const n=28,im=new T.InstancedMesh(new T.BoxGeometry(.008,.06,.44),steel,n);for(let i=0;i<n;i++){const a=i/n*Math.PI*2;mat4.makeRotationZ(a+.6);mat4.setPosition(cx+Math.cos(a)*.215,cy+Math.sin(a)*.215,0);im.setMatrixAt(i,mat4)}A.add(im);
+  mesh(A,new T.TorusGeometry(.215,.012,8,36),steel,cx,cy,.22);cyl(A,dark,.05,.5,cx,cy,0,'z');
+  for(let i=0;i<4;i++){const a=i*Math.PI/4;const b=box(A,steel,.5,.006,.006,cx,cy,.32);b.rotation.z=a}for(const r of[.09,.17])mesh(A,new T.TorusGeometry(r,.004,6,32),steel,cx,cy,.32);
+  cyl(A,motor,.15,.36,cx,cy,-.56,'z',28);for(let i=0;i<20;i++){const a=i/20*Math.PI*2,b=box(A,motor,.03,.008,.32,cx+Math.cos(a)*.16,cy+Math.sin(a)*.16,-.56);b.rotation.z=a}cyl(A,dark,.155,.05,cx,cy,-.76,'z',28);box(A,dark,.12,.09,.13,cx,cy+.19,-.56);
+  box(A,motor,.3,.03,.34,cx,cy-.18,-.56);box(A,dark,.05,.42,.3,cx-.1,cy-.4,-.56);box(A,dark,.05,.42,.3,cx+.1,cy-.4,-.56);
+  for(const z of[-.66,-.24,.24])box(A,dark,1.3,.07,.06,cx,-1.07,z);for(const x of[-.55,.55])box(A,dark,.07,.07,1,cx+x,-1.07,-.2);
+  for(const x of[-.55,.55])for(const z of[-.66,.24]){for(let k=0;k<4;k++){const t=mesh(A,new T.TorusGeometry(.04,.009,6,16),zinc,cx+x,-1.12-k*.022,z);t.rotation.x=Math.PI/2}}
+  frame(A,steel,-2.4,.016,W,H,.045)}
+ // Penyambung lentur: kain hitam berlipat di antara dua jalur logam
+ {const P=[],I=[],N=26,per=[];for(let i=0;i<=12;i++)per.push([.5-i/12,.5]);for(let i=1;i<=8;i++)per.push([-.5,.5-i/8]);for(let i=1;i<=12;i++)per.push([-.5+i/12,-.5]);for(let i=1;i<=8;i++)per.push([.5,-.5+i/8]);const U=[];
+  for(let i=0;i<=N;i++){const f=i/N,e=Math.sin(f*Math.PI),k=.02*Math.sin(f*Math.PI*9)*e-.018*e;per.forEach(([z,y],j)=>{const w=k+.006*Math.sin(j*1.9+i*.5)*e;P.push(-2.37+f*.24,y*(H+2*w+.01),z*(W+2*w+.01));U.push(f*.3,j/20)})}
+  const L=per.length;for(let i=0;i<N;i++)for(let j=0;j<L-1;j++){const a=i*L+j;I.push(a,a+1,a+L,a+1,a+L+1,a+L)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();mesh(A,g,cloth);
+  for(const x of[-2.365,-2.135]){frame(A,steel,x,.035,W+.012,H+.012,.006);for(const z of[-.2,0,.2])bolt(A,x,H/2+.014,z,'y');for(const y of[-.1,.1])bolt(A,x,y,W/2+.014,'z')}
+  frame(A,steel,-2.1,.016,W,H,.045)}
+ shell(A,-2.1,-1.3);joint(A,-1.3);shell(A,-1.3,-.9);joint(A,-.9);arrow(A,-1.7,0,.314);
+ // Damper kawalan isi padu
+ const blades=[];let lever;
+ {shell(A,-.9,-.5,0);joint(A,-.5);for(const y of[-.128,0,.128]){const g=new T.Group();g.position.set(-.7,y,0);box(g,steel,.122,.006,W-.02,0,0,0);box(g,steel,.03,.012,W-.02,0,0,0);cyl(g,zinc,.008,W+.12,0,0,0,'z');A.add(g);blades.push(g);cyl(A,dark,.018,.02,-.7,y,W/2+.01,'z')}
+  box(A,zinc,.012,.3,.008,-.745,0,W/2+.03);
+  const q=new T.Shape();q.absarc(0,0,.15,-.15,Math.PI/2+.15);q.lineTo(-.03,-.02);const h=new T.Path();h.absarc(0,0,.125,.05,Math.PI/2-.05);h.absarc(0,0,.108,Math.PI/2-.05,.05,true);q.holes.push(h);mesh(A,new T.ExtrudeGeometry(q,{depth:.006,bevelEnabled:false}),zinc,-.7,0,W/2+.036);
+  lever=new T.Group();lever.position.set(-.7,0,W/2+.052);box(lever,red,.2,.026,.01,.1,0,0);box(lever,red,.06,.034,.02,.2,0,.004);cyl(lever,dark,.02,.02,0,0,.004,'z',6);cyl(lever,zinc,.014,.03,.117,0,.012,'z');box(lever,zinc,.012,.045,.006,.117,0,.026);A.add(lever)}
+ shell(A,-.5,.25);shell(A,.25,1);joint(A,1);frame(A,galv,.25,.02,W,H,.012);arrow(A,-.05,0,.314);
+ // Siku berjejari
+ {const s=new T.Shape();s.absarc(1,.55,.85,-Math.PI/2,0,false);s.absarc(1,.55,.25,0,-Math.PI/2,true);const g=new T.ExtrudeGeometry(s,{depth:H,bevelEnabled:false,curveSegments:28});g.rotateX(Math.PI/2);mesh(S,g,galv,0,H/2,0)}
+ // Penyangkut: rod berulir, besi sokong dan nat
+ const hang=(p,x)=>{for(const z of[-.39,.39]){cyl(p,rod,.011,1.2,x,.37,z);for(const y of[-.262,-.2,.885])cyl(p,zinc,.024,.02,x,y,z,'y',6);cyl(p,zinc,.034,.005,x,-.25,z);cyl(p,zinc,.034,.005,x,.9,z)}
+  box(p,steel,.06,.006,.92,x,-.212,0);box(p,steel,.006,.045,.92,x-.028,-.232,0);box(p,steel,.006,.045,.92,x+.028,-.232,0);box(p,conc,.32,.14,1.02,x,.98,0)};
+ hang(A,.55);
+ joint(B,0);shell(B,0,.3);joint(B,.3);shell(B,.3,.8,0);joint(B,.8);
+ // Damper api dalam dinding, jenis tirai dengan pautan boleh lebur
+ const cur=[];let link;
+ {const s=rect(1.15,1);s.holes.push(rect(W+.05,H+.05));const g=new T.ExtrudeGeometry(s,{depth:.18,bevelEnabled:false});g.rotateY(Math.PI/2);mesh(B,g,wall,.46,0,0);
+  for(const x of[.452,.648]){frame(B,steel,x,.006,W+.004,H+.004,.06);for(const z of[-.24,-.08,.08,.24])for(const y of[-1,1])bolt(B,x,y*(H/2+.034),z);for(const y of[-.1,.1])for(const z of[-1,1])bolt(B,x,y,z*(W/2+.034))}
+  frame(B,dark,.55,.1,W-.03,H-.03,.013);for(let i=0;i<9;i++)cur.push(box(B,steel,.05,.036,W-.04,.55,0,0));
+  link=new T.Group();link.position.set(.55,.075,0);box(link,brass,.006,.06,.03,0,.02,0);box(link,brass,.006,.06,.03,.006,-.02,0);cyl(link,red,.007,.02,.004,0,0,'x');mesh(link,new T.TorusGeometry(.012,.003,6,14),steel,0,-.06,0);B.add(link);
+  box(B,red,.09,.05,.004,.73,.1,W/2+.004);box(B,white,.07,.008,.005,.73,.108,W/2+.004);box(B,white,.07,.008,.005,.73,.092,W/2+.004)}
+ // Panel akses dengan pintu berengsel
+ const door=new T.Group();
+ {shell(B,.8,1.4,.008,2);const s=new T.Shape([[.8,-.2],[1.4,-.2],[1.4,.2],[.8,.2]].map(q=>new T.Vector2(...q)));s.holes.push(new T.Path([[.91,-.13],[1.29,-.13],[1.29,.13],[.91,.13]].map(q=>new T.Vector2(...q))));mesh(B,new T.ShapeGeometry(s),galv,0,0,W/2);
+  const f=rect(.45,.33);f.holes.push(rect(.37,.25));mesh(B,new T.ExtrudeGeometry(f,{depth:.012,bevelEnabled:false}),steel,1.1,0,W/2);const r=rect(.41,.29);r.holes.push(rect(.38,.26));mesh(B,new T.ExtrudeGeometry(r,{depth:.008,bevelEnabled:false}),rubber,1.1,0,W/2+.012);
+  door.position.set(1.325,0,W/2+.03);B.add(door);const dg=new T.ExtrudeGeometry(rect(.43,.31,.012),{depth:.02,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2});mesh(door,dg,galv,-.225,0,-.008);
+  for(const y of[-.1,.1]){cyl(door,zinc,.011,.07,0,y,.008);box(door,zinc,.05,.06,.004,-.025,y,.018)}
+  for(const y of[-.09,.09]){cyl(door,dark,.02,.012,-.4,y,.022,'z');box(door,zinc,.07,.018,.01,-.415,y,.032)}
+  const c=new T.CatmullRomCurve3([[-.17,-.055,.014],[-.17,-.052,.05],[-.17,0,.058],[-.17,.052,.05],[-.17,.055,.014]].map(q=>new T.Vector3(...q)));for(const x of[-.1,-.13])mesh(door,new T.TubeGeometry(c,20,.007,8),dark,x+.03,0,0)}
+ joint(B,1.4);shell(B,1.4,2.3);
+ // Penebat gentian kaca berbalut kerajang, hujung dibiarkan nampak
+ {const s=rect(W+.13,H+.13,.05);s.holes.push(rect(W+.012,H+.012));const g=new T.ExtrudeGeometry(s,{depth:.68,steps:24,bevelEnabled:false,curveSegments:5});const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(Math.abs(x)>W/2+.03||Math.abs(y)>H/2+.03){const e=1+.02*Math.sin(z/.68*Math.PI*3)**2*Math.min(1,z*20,(.68-z)*20);p.setXY(i,x*e,y*e)}}g.rotateY(Math.PI/2);g.computeVertexNormals();mesh(B,g,[wool,foilM],1.5,0,0);
+  for(const x of[1.727,1.953])frame(B,tape,x,.05,W+.128,H+.128,.004,.05)}
+ joint(B,2.3);shell(B,2.3,2.52,0);hang(B,2.4);
+ // Gril dengan bilah boleh laras
+ {frame(B,white,2.53,.018,W-.05,H-.05,.075);frame(B,white,2.545,.014,W-.05,H-.05,.02);for(let i=0;i<10;i++){const b=box(B,white,.045,.005,W-.05,2.52,-.157+i*.035,0);b.rotation.z=-.5}for(const z of[-.17,0,.17])box(B,white,.006,H-.05,.008,2.49,0,z);const d=box(B,rubber,.004,H-.02,W-.02,2.4,0,0);d.material=M({color:0x15181a,roughness:1,side:T.DoubleSide});for(const y of[-1,1])for(const z of[-1,1])cyl(B,zinc,.01,.01,2.542,y*.21,z*.31,'x')}
+ {const im=new T.InstancedMesh(new T.CylinderGeometry(.013,.013,.062,6),zinc,bolts.length);bolts.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=true;S.add(im)}
+ const fl=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.26}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.21;fl.receiveShadow=true;S.add(fl);
+
+ // Gabungkan bahagian yang tidak bergerak mengikut bahan supaya ringan pada telefon
+ {S.updateMatrixWorld(true);const mov=new Set([...blades,lever,link,door,...cur]),by=new Map();
+  const walk=o=>{if(mov.has(o))return;if(o.isMesh&&!o.isInstancedMesh&&!Array.isArray(o.material)&&o!==fl){const k=o.material;by.has(k)?by.get(k).push(o):by.set(k,[o])}[...o.children].forEach(walk)};walk(S);
+  for(const[m,L]of by){const P=[],N=[],U=[];for(const o of L){let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);for(const v of g.attributes.position.array)P.push(v);for(const v of g.attributes.normal.array)N.push(v);for(const v of g.attributes.uv.array)U.push(v);o.parent.remove(o);o.geometry.dispose()}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));const o=new T.Mesh(g,m);o.castShadow=m!==blue;o.receiveShadow=true;S.add(o)}}
+ // Titik nombor: [titik pada komponen, kedudukan nombor, arah pandangan dekat]
+ const V=(x,y,z)=>new T.Vector3(x,y,z),bw=(s,y,z)=>V(1.55-z,y,.55+s);
+ const PT=[[V(-2.25,.2,.2),V(-2.3,.72,.2),V(-.25,.5,1)],[V(-1.3,.24,.2),V(-1.35,.72,.2),V(-.35,.5,1)],[V(-.6,.03,.38),V(-.75,-.6,.5),V(-.3,.3,1)],[V(.55,.6,.39),V(.15,.75,.5),V(-.35,.12,1)],
+  [bw(.66,.24,.1),bw(.55,.85,.1),V(-1,.4,.75)],[bw(1.1,0,.36),bw(1.05,-.55,.6),V(-1,.3,.35)],[bw(1.85,.27,0),bw(1.75,.8,0),V(-1,.55,.6)],[bw(2.55,-.1,0),bw(2.7,-.65,.1),V(-.45,.2,1)]];
+ const mid=[V(-2.25,0,0),V(-1.3,0,0),V(-.7,0,.2),V(.55,.25,0),bw(.6,0,0),bw(1.1,0,.2),bw(1.85,0,0),bw(2.5,0,0)],DS=[2.6,2.4,2.3,4.2,3.4,2.5,3.2,2.9];
+ const C=V(-.8,-.08,1),EX=[V(-3.65,-1.15,.3),V(-3.65,-1.15,-.8),V(-3.5,.3,-.3),V(2,1.05,-.5),V(2.1,1.05,3.2),V(2,-.4,3.2),V(1,-.5,3.1),V(2,-.4,-.4)];
+ const VW=[['Keseluruhan',V(-.62,.55,1)],['Hadapan',V(0,.06,1)],['Belakang',V(.25,.25,-1)],['Kiri',V(-1,.12,.02)],['Kanan',V(1,.12,.02)],['Atas',V(0,1,.002)],['Bawah',V(0,-1,.002)]];
+ const oc=new T.OrbitControls(cam,cv);oc.enablePan=false;oc.minDistance=1.2;oc.maxDistance=55;oc.addEventListener('change',()=>ask());
+ view.addEventListener('wheel',e=>{if(!free())e.stopPropagation()},{capture:true,passive:true});
+ let w=0,h=0,top=0,bot=0,raf=0,an=null,foc=-1,vi=0,xr=false,st={done:[],open:false},names=false;
+ const slow=matchMedia('(prefers-reduced-motion:reduce)'),op=[0,0,0],goal=[0,0,0];
+ const ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const room=()=>Math.max(140,h-top-bot),near=()=>Math.max(h/room()*.92,1.25/(w/h));
+ // Skrol halaman dibenarkan hanya pada skrin rendah
+ const free=()=>el.classList.contains('max')||innerHeight>=640;
+ const inset=()=>{if(!w)return;const v=view.getBoundingClientRect(),t=tools.getBoundingClientRect(),c=chips.getBoundingClientRect(),a=t.bottom-v.top,b=c.height?v.bottom-c.top:10;cv.style.touchAction=free()?'none':'pan-y';if(Math.abs(a-top)+Math.abs(b-bot)<2)return false;top=a;bot=b;cam.setViewOffset(w,h,0,(bot-top)/2,w,h);return true};
+ const dir=i=>i===0&&w/h<1.45?V(-.95,.72,.95):VW[i][1];
+ const fit=d=>{const c=cam.clone();c.clearViewOffset();const u=d.clone().normalize(),t=C.clone(),rt=V(0,0,0),up=V(0,0,0),q=V(0,0,0),tan=Math.tan(cam.fov*Math.PI/360);let r=14;
+  for(let n=0;n<8;n++){c.position.copy(t).addScaledVector(u,r);c.lookAt(t);c.updateMatrixWorld();let a=9,b=-9,e=9,f=-9;for(const p of EX){q.copy(p).project(c);a=Math.min(a,q.x);b=Math.max(b,q.x);e=Math.min(e,q.y);f=Math.max(f,q.y)}
+   rt.setFromMatrixColumn(c.matrixWorld,0);up.setFromMatrixColumn(c.matrixWorld,1);t.addScaledVector(rt,(a+b)/2*r*tan*cam.aspect).addScaledVector(up,(e+f)/2*r*tan);r*=Math.max((b-a)/1.82,(f-e)/1.62*h/room())}return{r:Math.min(50,r),t}};
+ const fly=(t,d,r)=>{const a=new T.Spherical().setFromVector3(cam.position.clone().sub(oc.target)),b=new T.Spherical().setFromVector3(d.clone().normalize().multiplyScalar(r));b.makeSafe();let dt=b.theta-a.theta;dt-=Math.round(dt/(2*Math.PI))*2*Math.PI;an={a,b,dt,t0:oc.target.clone(),t,s:performance.now(),n:slow.matches?1:650};ask()};
+ const pose=()=>{blades.forEach((b,i)=>b.rotation.z=(i%2?-1:1)*op[0]*1.45);lever.rotation.z=op[0]*Math.PI/2;cur.forEach((c,i)=>c.position.y=(.166-i*.0045)*(1-op[1])+(.16-i*.04)*op[1]);cur.forEach(c=>c.scale.y=.25+.75*op[1]);link.visible=op[1]<.05;door.rotation.y=op[2]*1.9;R.shadowMap.needsUpdate=true};
+ let last=0;
+ function tick(now){raf=0;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let more=false;
+  if(an){const k=Math.min(1,(now-an.s)/an.n),e=k<.5?4*k**3:1-(-2*k+2)**3/2,s=new T.Spherical(an.a.radius+(an.b.radius-an.a.radius)*e,an.a.phi+(an.b.phi-an.a.phi)*e,an.a.theta+an.dt*e);oc.target.lerpVectors(an.t0,an.t,e);cam.position.setFromSpherical(s).add(oc.target);if(k>=1)an=null;else more=true;oc.update()}
+  let mv=false;op.forEach((v,i)=>{if(v!==goal[i]){mv=true;const s=slow.matches?1:dt*(i===1?2.6:1.5);op[i]=v<goal[i]?Math.min(goal[i],v+s):Math.max(goal[i],v-s)}});if(mv){pose();more=true}
+  if(w){R.render(S,cam);place()}if(more)ask()}
+ function place(){const big=names?0:w<500?38:46,pt=PT.map(([p,q],i)=>{const a=p.clone().project(cam),b=q.clone().project(cam);return{ax:(a.x+1)*w/2,ay:(1-a.y)*h/2,x:(b.x+1)*w/2,y:(1-b.y)*h/2,on:(foc<0||foc===i)&&Math.abs(a.x)<1.02&&Math.abs(a.y)<1.02}}),v=pt.filter(p=>p.on),m=names?16:24;
+  for(let k=0;k<14;k++){for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const a=v[i],b=v[j];let x=b.x-a.x,y=b.y-a.y;if(names){const ox=(w<500?118:150)-Math.abs(x),oy=34-Math.abs(y);if(ox>0&&oy>0){const s=(y<0?-1:1)*oy/2;a.y-=s;b.y+=s}}else{let d=Math.hypot(x,y);if(d<.5){x=.7;y=.7;d=1}if(d<big){const s=(big-d)/2/d;a.x-=x*s;a.y-=y*s;b.x+=x*s;b.y+=y*s}}}
+   for(const p of v){const mx=names?(w<500?62:78):m;p.x=Math.max(mx,Math.min(w-mx,p.x));p.y=Math.max(top+m-4,Math.min(h-bot-m+4,p.y))}}
+  let s='';pt.forEach((p,i)=>{const b=spots.children[i];b.style.visibility=p.on?'':'hidden';b.style.left=p.x+'px';b.style.top=p.y+'px';if(p.on)s+=`<path d="M${p.ax.toFixed(1)} ${p.ay.toFixed(1)}L${p.x.toFixed(1)} ${p.y.toFixed(1)}"/><circle cx="${p.ax.toFixed(1)}" cy="${p.ay.toFixed(1)}" r="4"/>`});lead.innerHTML=s}
+ const xray=v=>{xr=v;for(const[m,o]of[[galv,.13],[wall,.12]]){m.transparent=v;m.opacity=v?o:1;m.depthWrite=!v;m.needsUpdate=true}S.traverse(o=>{if(o.isMesh&&(o.material===galv||o.material===wall))o.castShadow=!v});R.shadowMap.needsUpdate=true;bar();ask()};
+ const go=i=>{vi=i;foc=-1;const f=fit(dir(i));fly(f.t,dir(i),f.r);bar();card()};
+ const zoom=f=>{an=null;const o=cam.position.clone().sub(oc.target),d=Math.max(1.3,Math.min(50,o.length()*f));fly(oc.target.clone(),o,d)};
+ const known=i=>st.done.includes(i)||names;
+ const OP={2:[0,'Tutup damper','Buka damper'],4:[1,'Uji: lebur pautan','Set semula damper'],5:[2,'Buka panel','Tutup panel']};
+ function focus(i){foc=i;vi=-1;fly(mid[i].clone(),PT[i][2],DS[i]*near());bar();card()}
+ function card(){write();if(inset())ask()}
+ function write(){info.className='info';if(foc<0&&st.done.length===items.length){info.innerHTML='<span>Tekan mana-mana nombor untuk melihat fungsi dan menggerakkan komponen.</span>';return}if(foc<0){info.innerHTML='<span>Pusing model dan tekan nombor untuk melihat dekat. Kemudian seret nama ke nombornya.</span>';return}const k=known(foc),o=OP[foc];info.innerHTML=k?`<b>${foc+1}. ${items[foc][0]}</b><span>${items[foc][1]}</span>${o?`<button data-op="${foc}">${goal[o[0]]?o[2]:o[1]}</button>`:''}`:`<b>Komponen ${foc+1}</b><span>Perhatikan bentuknya, kemudian seret atau tekan nama yang sepadan.</span>`}
+ const may=()=>st.open||st.done.length===items.length;
+ function bar(){const at=tools.scrollLeft;const vb=(v,i)=>`<button data-v="${i}" aria-pressed="${vi===i}">${v[0]}</button>`;tools.innerHTML=vb(VW[0],0)+`<button data-z=".8" aria-label="Zum masuk">+</button><button data-z="1.25" aria-label="Zum keluar">−</button><button data-x aria-pressed="${xr}">Lutsinar</button>${may()?`<button data-n aria-pressed="${names}">Nama</button>`:''}<button data-b>${el.classList.contains('max')?'Kecilkan':'Skrin penuh'}</button>`+VW.slice(1).map((v,i)=>vb(v,i+1)).join('');tools.scrollLeft=at}
+ function big(v){el.classList.toggle('max',v);document.documentElement.style.overflow=v?'hidden':'';bar();try{if(v)el.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}size()}
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&el.classList.contains('max'))big(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('max'))big(false)});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!k)return;e.preventDefault();const s=new T.Spherical().setFromVector3(cam.position.clone().sub(oc.target));s.theta+=k[0];s.phi+=k[1];s.makeSafe();cam.position.setFromSpherical(s).add(oc.target);oc.update();ask()});
+ cv.addEventListener('pointerdown',()=>{an=null;if(vi>=0){vi=-1;bar()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('spot'))return;const d=b.dataset;let q='';
+  if(d.v){go(+d.v);q=`[data-v="${d.v}"]`}else if(d.z){zoom(+d.z)}else if('x'in d){xray(!xr);q='[data-x]'}else if('n'in d){names=!names;spot();bar();card();ask();q='[data-n]'}else if('b'in d){big(!el.classList.contains('max'));q='[data-b]'}
+  else if(d.op){const o=OP[d.op];goal[o[0]]=goal[o[0]]?0:1;if(+d.op!==5){if(!xr)xray(true);if(+d.op===4)fly(mid[4].clone(),V(-.75,.45,1),3.2*near())}card();ask();q='[data-op]'}
+  if(q)el.querySelector(q)?.focus({preventScroll:true})});
+ function spot(){if(!spots.children.length)spots.innerHTML=items.map((_,i)=>`<button class="spot t" data-t="${i}"></button>`).join('');
+  [...spots.children].forEach((b,i)=>{const ok=st.done.includes(i);b.classList.toggle('ok',ok);b.classList.toggle('named',names);b.textContent=names?items[i][0].replace(/ \(.*/,''):i+1;b.setAttribute('aria-label',`Komponen ${i+1}${ok||names?': '+items[i][0]:''}`)})}
+ function size(){const r=view.getBoundingClientRect();if(!r.width||!r.height||(r.width===w&&r.height===h))return;const first=!w;w=r.width;h=r.height;R.setSize(w,h,false);cam.aspect=w/h;top=bot=-9;inset();cam.updateProjectionMatrix();lead.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  if(first||vi>=0){const i=vi<0?0:vi,f=fit(dir(i));an=null;oc.target.copy(f.t);cam.position.copy(f.t).addScaledVector(dir(i).clone().normalize(),f.r);oc.update()}ask()}
+ const ro=new ResizeObserver(size);ro.observe(view);
+ pose();spot();bar();
+ return{el,canvas:cv,focus,go,note(t,g){info.className='info '+(g===undefined?'':g?'good':'bad');info.textContent=t;if(inset())ask()},
+  sync(s){const was=may(),n=st.done.length;st=s;if(!may())names=false;chips.innerHTML=s.chips;spot();if(was!==may())bar();if(n&&!s.done.length){goal.fill(0);xray(false);vi=0}size();if(inset()&&vi>=0){const f=fit(dir(vi));fly(f.t,dir(vi),f.r)}if(n!==s.done.length||!info.textContent)card();ask()},stats:()=>R.info.render}
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const A=[
+{n:'LOTO',slide:'2',items:[
+ ['Matikan suis kipas','Betul. Hentikan kipas dahulu supaya tiada bahagian berputar.'],
+ ['Pasang mangga kunci pada suis','Betul. Kunci menghalang orang lain menghidupkan kipas.'],
+ ['Gantung tag amaran','Betul. Tag memberitahu siapa sedang bekerja dan sebabnya.'],
+ ['Uji dan sahkan tiada voltan','Betul. Jangan anggap selamat sebelum diuji.'],
+ ['Buka panel akses salur','Betul. Kini salur boleh dibuka, dengan sarung tangan tahan potong.']],
+ hint:['Kipas masih berputar. Apa yang perlu dihentikan dahulu?','Suis sudah dimatikan, tetapi orang lain masih boleh menghidupkannya.','Suis sudah dikunci. Bagaimana orang lain tahu sebabnya?','Sudah dikunci dan ditag, tetapi adakah kuasa benar-benar tiada?','Semua sudah selamat. Apa yang tinggal?']},
+{n:'Komponen',slide:'5',items:[
+ ['Penyambung Lentur','Menghalang getaran kipas merebak ke salur.',155,262],
+ ['Bebibir (Joints)','Menyambung bahagian salur, dilengkapi gasket.',312,262],
+ ['Damper Kawalan Isi Padu','Melaras aliran udara.',437,262],
+ ['Penyangkut (Hanger)','Menyokong berat salur dari siling.',620,62],
+ ['Damper Api','Menutup automatik apabila pautan boleh lebur cair (72°C).',562,502],
+ ['Panel Akses','Bukaan untuk pemeriksaan dalaman.',432,502],
+ ['Penebat','Menghalang pemeluwapan.',270,502],
+ ['Gril','Mengagihkan udara ke dalam bilik.',74,502]]},
+{n:'Strategi',slide:'7',items:[
+ ['Memeriksa sambungan',0],['Membersihkan gril dan penapis',0],['Menguji putaran damper',0],
+ ['Menampal kebocoran salur',1],['Menggantikan gasket retak',1],['Membuang sumbatan teruk',1]]},
+{n:'Bahaya',slide:'11',items:[
+ ['Tepi logam salur tajam','Koyak teruk atau luka dalam','Sarung tangan tahan potong dan baju pelindung lengan panjang'],
+ ['Habuk terampai dan kulapuk','Asma akut atau kerosakan respiratori','Vakum terus, jangan tiup angin. Pakai respirator dan gogal'],
+ ['Bekerja tinggi dan siling','Jatuh dari tangga atau siling runtuh','Had tangga pelajar 3 meter, dibantu seorang rakan. Jangan pijak salur'],
+ ['Ruang terkurung','Sesak nafas atau kekurangan oksigen','Pelatih dilarang keras masuk badan penuh ke dalam salur']]}];
+const KEY='misi-salur-udara-1';
+const mix=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({p:A.map(a=>{let o=mix(a.items.length);if(o.every((x,i)=>x===i))o.reverse();return{o,done:[],miss:[]}}),open:false,pg:0,nama:'',kelas:''});
+let S=fresh(),sel=null;
+const full=k=>S.p[k].done.length===A[k].items.length;
+const unlocked=k=>S.open||k===0||full(k-1);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const chip=(k,i,t,c='')=>`<button class="chip ${c} ${sel&&sel.k===k&&sel.i===i?'sel':''}" data-k="${k}" data-i="${i}" ${k?`aria-pressed="${!!(sel&&sel.k===k&&sel.i===i)}"`:''}>${t}</button>`;
+const left=k=>S.p[k].o.filter(i=>!S.p[k].done.includes(i));
+
+const blades=(x,y)=>[0,1,2].map(i=>`<path d="M${x-22} ${y+22+i*24}l44 -14" stroke="#fff" stroke-width="5"/>`).join('');
+const DUCT=`<svg viewBox="0 0 720 540" role="img" aria-label="Rajah salur udara dari kipas ke gril dengan lapan komponen bernombor">
+<defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#dcebf6"/><stop offset="1" stop-color="#86a9c4"/></linearGradient><pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#5d7488"/><path d="M0 0v12" stroke="#a9bccb" stroke-width="4"/></pattern></defs>
+<path d="M10 24H710" stroke="url(#h)" stroke-width="16"/>
+<path d="M180 110H600Q692 110 692 205V340Q692 430 600 430H70V340H590Q602 340 602 328V212Q602 200 590 200H180Z" fill="url(#m)" stroke="#fff" stroke-width="2"/>
+<g fill="none" stroke="#1d6fae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M215 155h50m-12 -10l12 10l-12 10M647 235v50m-10 -12l10 12l10 -12M185 385h-50m12 -10l-12 10l12 10"/></g>
+<rect x="18" y="92" width="112" height="126" rx="6" fill="#3d5f7c" stroke="#fff" stroke-width="2"/><circle cx="74" cy="155" r="44" fill="#0a3358" stroke="#dcebf6" stroke-width="3"/><g fill="#dcebf6">${[0,90,180,270].map(r=>`<path transform="rotate(${r} 74 155)" d="M74 155q-22 -16 -8 -38q24 8 8 38"/>`).join('')}</g><text x="74" y="84" fill="#fff" font-size="20" text-anchor="middle">Kipas</text>
+<path d="M130 106h50v98h-50z" fill="#20262c"/><path d="M138 106v98M148 106v98M158 106v98M168 106v98" stroke="#77838e" stroke-width="4"/><path d="M130 100v110M180 100v110" stroke="#fff" stroke-width="5"/>
+<path d="M306 92v126M318 92v126" stroke="#fff" stroke-width="8"/><path d="M300 100h24M300 210h24" stroke="#ffd22e" stroke-width="7"/><path d="M312 92v126" stroke="#20262c" stroke-width="4"/>
+<rect x="405" y="114" width="64" height="82" fill="#24507a"/>${blades(437,120)}<path d="M437 110V88l30 -16" stroke="#ff8a3c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M415 92a24 24 0 0 1 44 0" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M535 32V214M575 32V214" stroke="#fff" stroke-width="6"/><path d="M522 212h66" stroke="#fff" stroke-width="12"/>
+<path d="M545 290h36v50h-36zM545 430h36v44h-36z" fill="url(#h)"/><rect x="545" y="334" width="36" height="102" fill="#24507a" stroke="#ff8a3c" stroke-width="7"/><path d="M550 344h26M550 352h26M550 360h26" stroke="#dcebf6" stroke-width="4"/><path d="M563 362v30" stroke="#ffd22e" stroke-width="5"/><circle cx="563" cy="398" r="7" fill="#ff5a3c"/>
+<rect x="384" y="350" width="96" height="70" rx="4" fill="#f4f9fd" stroke="#12263a" stroke-width="3"/><path d="M404 372v26M460 372v26" stroke="#12263a" stroke-width="6" stroke-linecap="round"/><path d="M420 350v-8h24v8M420 420v8h24v-8" fill="#ff8a3c"/>
+<path d="M205 326q10 -12 21 0t22 0t22 0t22 0t22 0t21 0V444q-10 12 -21 0t-22 0t-22 0t-22 0t-22 0t-21 0Z" fill="#e8c86a" stroke="#fff" stroke-width="3"/><path d="M226 340l20 22l-20 22l20 22l-20 22M270 340l20 22l-20 22l20 22l-20 22M312 340l12 22l-12 22l12 22l-12 22" fill="none" stroke="#a98324" stroke-width="3"/>
+<rect x="56" y="326" width="36" height="118" fill="#f4f9fd" stroke="#fff" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M60 ${340+i*17}l28 10" stroke="#3d5f7c" stroke-width="5"/>`).join('')}
+<path d="M46 360H16m9 -9l-9 9l9 9M46 410H16m9 -9l-9 9l9 9" stroke="#7bd0ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g stroke="#ffd22e" stroke-width="3"><path d="M155 240V205M312 240V218M437 240V196M598 62H575M562 480V440M432 480V420M270 480V446M74 480V444"/></g></svg>`;
+
+let D3=null,dr=null;
+const draw=[
+()=>{const d=S.p[0].done;return`<div class="two"><div class="chips">${left(0).map(i=>chip(0,i,A[0].items[i][0])).join('')||'Kipas telah dikunci dengan selamat.'}</div><ol class="steps">${A[0].items.map((x,i)=>i<d.length?`<li><b>${i+1}</b>${x[0]}</li>`:`<li class="e"><b>${i+1}</b>${i===d.length?'Langkah seterusnya':''}</li>`).join('')}</ol></div>`},
+()=>{const d=S.p[1].done;return`<div class="two lab"><div class="map">${DUCT}${A[1].items.map((x,i)=>`<button class="spot t ${d.includes(i)?'ok':''}" data-t="${i}" style="left:${x[2]/7.2}%;top:${x[3]/5.4}%" aria-label="Komponen ${i+1}${d.includes(i)?': '+x[0]:''}">${i+1}</button>`).join('')}</div><div><div class="chips">${left(1).map(i=>chip(1,i,A[1].items[i][0])).join('')}</div><ul class="found">${[...d].sort((a,b)=>a-b).map(i=>`<li><b>${i+1}</b><button data-f="${i}"><b>${A[1].items[i][0]}.</b> ${A[1].items[i][1]}</button></li>`).join('')}</ul></div></div>`},
+()=>{const d=S.p[2].done,b=(v,t,s)=>`<button class="bin t ${v?'r':''}" data-t="${v}"><strong>${t}</strong><span>${s}</span>${d.filter(i=>A[2].items[i][1]===v).map(i=>`<i>${A[2].items[i][0]}</i>`).join('')}</button>`;return`<div class="chips" style="margin-bottom:20px">${left(2).map(i=>chip(2,i,A[2].items[i][0])).join('')}</div><div class="two">${b(0,'Pencegahan','Berjadual, sebelum berlaku kegagalan')}${b(1,'Baik pulih','Tindakan selepas kerosakan dikesan')}</div>`},
+()=>{const d=S.p[3].done;return`<div class="two"><div class="chips">${left(3).map(i=>chip(3,i,A[3].items[i][2],'long')).join('')||'Semua bahaya telah dikawal.'}</div><div class="haz">${A[3].items.map((x,i)=>`<button class="t ${d.includes(i)?'ok':''}" data-t="${i}"><strong>${x[0]}</strong>Risiko: ${x[1]}${d.includes(i)?`<em>Kawalan: ${x[2]}</em>`:''}</button>`).join('')}</div></div>`}];
+
+const say=(k,t,g)=>{if(S.pg!==k+1)return;if(k===1&&D3)return D3.note(t,g);const m=$('#fb');m.textContent=t;m.className='msg '+(g===undefined?'':g?'good':'bad')};
+function act(k){const b=$(`#a${k+1} .body`);
+ if(!unlocked(k)){b.innerHTML=`<p>Dikunci. Selesaikan aktiviti ${k} dahulu.</p>`;return}
+ if(k===1&&D3){if(!b.contains(D3.el))b.replaceChildren(D3.el);b.classList.toggle('arm',!!sel&&sel.k===1);D3.sync({done:[...S.p[1].done],open:S.open,chips:left(1).map(i=>chip(1,i,A[1].items[i][0])).join('')});return}
+ b.innerHTML=draw[k]();
+ b.classList.toggle('arm',!!sel&&sel.k===k);
+ if(k===1)load3D()}
+// Muat model 3D hanya apabila aktiviti 2 dibuka; rajah biasa kekal jika gagal
+let asked=false;
+async function load3D(){if(asked)return;asked=true;const u='https://cdn.jsdelivr.net/npm/three@0.147.0/',js=f=>new Promise((y,n)=>{const e=document.createElement('script');e.src=u+f;e.onload=y;e.onerror=n;document.head.append(e)});
+ try{await js('build/three.min.js');await Promise.all([js('examples/js/controls/OrbitControls.js'),js('examples/js/environments/RoomEnvironment.js')]);
+  D3=buildDuct(THREE,A[1].items);show();D3.canvas.addEventListener('webglcontextlost',()=>{D3=null;show();act(1)});if(!dr)act(1);else late=true}
+ catch(e){D3=null;if(unlocked(1)&&!full(1))say(1,'Model 3D tidak dapat dimuat pada peranti ini. Guna rajah di bawah.')}}
+let late=false;
+const score=k=>S.p[k].done.filter(i=>!S.p[k].miss.includes(i)).length;
+function top(){
+ const f=A.map((_,k)=>full(k)),n=f.filter(Boolean).length,all=n===4,lock=f[0]&&!all,leak=!f[2];
+ const st=all?'Kebocoran ditampal, kunci ditanggalkan dan kipas kembali beroperasi.':!f[0]?'Kipas masih hidup dan udara bocor di sambungan.':!f[1]?'Kipas sudah dikunci. Kenal pasti komponen sebelum memeriksa.':!f[2]?'Komponen dikenal pasti. Pilih strategi untuk kebocoran di sambungan.':'Kebocoran ditampal. Semak bahaya sebelum kipas dihidupkan semula.';
+ if($('#status').textContent!==st)$('#status').textContent=st;
+ const air=(x,o)=>`<path d="M${x} 150v${all?92:34}m-9 -11l9 11l9 -11" opacity="${o}"/>`;
+ $('#scene').innerHTML=`<svg viewBox="0 0 720 370" role="img" aria-label="Kipas menghantar udara melalui salur ke bilik kuliah"><defs><linearGradient id="d" x2="0" y2="1"><stop stop-color="#e6f1f9"/><stop offset="1" stop-color="#86a9c4"/></linearGradient></defs>
+ <path d="M190 156H710V350H190Z" fill="#0a3358"/><path d="M190 156H710" stroke="#8fc1e6" stroke-width="8"/><path d="M0 350H720" stroke="#8fc1e6" stroke-width="6"/>
+ <path d="M130 62H650V146H130Z" fill="url(#d)"/><path d="M130 124H650V146H130Z" fill="#5f8aaa" opacity=".5"/><path d="M230 20V62M430 20V62M620 20V62M190 20H680" stroke="#8fc1e6" stroke-width="5"/>
+ <path d="M340 52V156" stroke="#fff" stroke-width="14"/><path d="M340 52V156" stroke="${leak?'#ff8a3c':'#7be0a6'}" stroke-width="5"/>
+ <rect x="20" y="36" width="112" height="136" rx="8" fill="#2c5d86" stroke="#dcebf6" stroke-width="3"/><circle cx="76" cy="104" r="46" fill="#072540" stroke="#dcebf6" stroke-width="3"/><g class="${lock?'':'spin'}"><circle cx="76" cy="104" r="42" fill="transparent"/><g fill="#dcebf6">${[0,72,144,216,288].map(r=>`<path transform="rotate(${r} 76 104)" d="M76 104q-26 -14 -10 -40q26 10 10 40"/>`).join('')}</g><circle cx="76" cy="104" r="8" fill="#ff8a3c"/></g>
+ ${lock?'<path d="M60 206v-16a16 16 0 0 1 32 0v16" fill="none" stroke="#fff" stroke-width="7"/><rect x="48" y="204" width="56" height="44" rx="5" fill="#ffd22e"/><path d="M76 218v16" stroke="#12263a" stroke-width="7" stroke-linecap="round"/><text x="76" y="276" text-anchor="middle" fill="#fff" font-size="19">Dikunci</text>':''}
+ <path d="M500 142H610V160H500Z" fill="#fff"/><path d="M512 151h86" stroke="#3d5f7c" stroke-width="7" stroke-dasharray="9 7"/>
+ ${lock?'':`<g class="air" fill="none" stroke="#7bd0ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 20)">${all?air(515,1)+air(555,1)+air(595,1):air(555,1)}</g>`}
+ ${leak&&!lock?'<g class="air" fill="none" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"><path d="M322 46q-20 -10 -10 -28M340 44V12M358 46q20 -10 10 -28"/></g>':''}
+ <text x="358" y="102" fill="#12263a" font-weight="700" font-size="26">${leak?'Bocor':'Ditampal'}</text>
+ <g fill="#4f8dbd"><path d="M250 304h90v10h-90zM258 314h8v36h-8zM324 314h8v36h-8zM390 304h90v10h-90zM398 314h8v36h-8zM464 314h8v36h-8z"/></g>
+ ${[295,435,650].map((x,i)=>`<circle cx="${x}" cy="${i===2?232:252}" r="17" fill="#f0bf95"/><path d="M${x-26} ${i===2?350:304}v-${i===2?70:22}q0 -24 26 -24t26 24v${i===2?70:22}z" fill="${i===2?'#ffd22e':all?'#7be0a6':'#ff8a3c'}"/><path d="M${x-17} ${i===2?229:249}a17 17 0 0 1 34 0z" fill="${i===2?'#fff':'#2a1c14'}"/>`).join('')}
+ </svg>`;
+ $('#nav').innerHTML=A.map((a,k)=>`<button data-p="${k+1}" ${unlocked(k)?'':'disabled'} ${S.pg===k+1?'aria-current="page"':''} class="${f[k]?'ok':k===S.pg-1?'now':''}" aria-label="Aktiviti ${k+1}: ${a.n}">${k+1} <span>${a.n}</span></button>`).join('')+`<b>${A.reduce((s,_,k)=>s+score(k),0)}/23</b>`;
+ show();
+ if(all){const t=A.reduce((s,_,k)=>s+score(k),0),w=A.filter((a,k)=>score(k)<a.items.length);$('#tot').textContent=t+'/23';
+  $('#verdict').textContent=t===23?'Cemerlang. Semua jawapan betul pada cubaan pertama.':t>=16?'Bagus. Kukuhkan bahagian yang masih tersilap.':'Aliran udara sudah pulih, tetapi ulang kaji dahulu sebelum kerja amali.';
+  $('#rows').innerHTML=A.map((a,k)=>`<div class="row"><span>${a.n}</span><span>${score(k)}/${a.items.length}</span><div><i style="width:${score(k)/a.items.length*100}%"></i></div></div>`).join('');
+  $('#weak').textContent=w.length?'Ulang kaji slide: '+w.map(a=>a.slide+' ('+a.n+')').join(', ')+'.':''}
+}
+// Halaman: 0 pengenalan, 1-4 aktiviti, 5 skor
+const can=n=>n<=0||(n<5?unlocked(n-1):A.every((_,k)=>full(k)));
+function show(){const g=S.pg;document.body.classList.toggle('fill',g===2&&!!D3);$('header').hidden=g!==0;$('footer').hidden=g!==0&&g!==5;A.forEach((_,k)=>$('#a'+(k+1)).hidden=g!==k+1);$('#end').hidden=g!==5;
+ const sc=$('#scene'),home=g===5?$('#after'):$('header .w');if(sc.parentNode!==home)home.append(sc);
+ $('#bk').style.visibility=g?'':'hidden';const n=$('#nx');n.style.visibility=g===5?'hidden':'';n.disabled=!can(g+1);n.textContent=g===0?'Mula':g===4?'Lihat skor':'Seterusnya';
+ const t=g===0?'':g===5?'Skor akhir':n.disabled?`Jawab ${S.p[g-1].done.length}/${A[g-1].items.length}`:`Aktiviti ${g} daripada 4`;if($('#pn').textContent!==t)$('#pn').textContent=t}
+function turn(n){if(n<0||n>5||!can(n))return;const o=sel;sel=null;S.pg=n;$('#fb').textContent='';if(o)act(o.k);save();top();scrollTo(0,0);(n===0?$('h1'):n===5?$('#end h2'):$(`#a${n} h2`)).focus({preventScroll:true})}
+function all(){A.forEach((_,k)=>act(k));top();$('#open').textContent=S.open?'Kunci semula urutan aktiviti':'Pengajar: buka semua aktiviti'}
+function hit(k,i,t){const p=S.p[k],a=A[k],x=a.items[i];if(p.done.includes(i))return;
+ const ok=k===0?i===p.done.length:k===2?x[1]===t:i===t;
+ if(ok){p.done.push(i);sel=null;const last=full(k);
+  save();act(k);say(k,full(k)?'Aktiviti selesai.':k===0?x[1]:k===1?`Betul. ${x[0]}: ${x[1]}`:k===2?`Betul. ${x[0]} ialah kerja ${t?'baik pulih':'pencegahan'}.`:'Betul. Kawalan ini sesuai untuk bahaya tersebut.',1);if(full(k)&&k<3)act(k+1);top();(last?$('#nx'):$(`#a${k+1} .chip`))?.focus({preventScroll:true})}
+ else{sel=null;const m=k===0?p.done.length:i;if(!p.miss.includes(m))p.miss.push(m);
+  say(k,k===0?a.hint[p.done.length]:k===1?`Belum tepat. Cari komponen yang fungsinya: ${x[1]}`:k===2?'Belum tepat. Adakah tugas ini dibuat sebelum atau selepas kerosakan?':'Belum tepat. Fikirkan risiko yang dikurangkan oleh kawalan ini.',0);
+  save();act(k);top();const c=$(`#a${k+1} [data-i="${i}"]`);c?.classList.add('shake');c?.focus({preventScroll:true})}}
+
+let skip=false;
+const main=$('main');
+main.addEventListener('pointerdown',e=>{skip=false;const c=e.target.closest('.chip');if(!c||c.dataset.k==='0'||e.button)return;dr={c,x:e.clientX,y:e.clientY,id:e.pointerId,on:false}});
+addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const x=e.clientX-dr.x,y=e.clientY-dr.y;if(!dr.on&&Math.hypot(x,y)<8)return;
+ if(!dr.on){dr.on=true;dr.sy=scrollY;dr.c.classList.add('drag');dr.c.closest('.body').classList.add('arm')}
+ if(e.clientY<90)scrollBy(0,-10);else if(e.clientY>innerHeight-90)scrollBy(0,10);
+ dr.c.style.transform=`translate(${x}px,${y+scrollY-dr.sy}px)`});
+addEventListener('pointerup',e=>{if(!dr||e.pointerId!==dr.id)return;const d=dr;dr=null;if(late){late=false;if(!d.on)setTimeout(()=>act(1))}if(!d.on)return;skip=true;setTimeout(()=>skip=false,60);
+ const k=+d.c.dataset.k,t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.t');
+ if(t&&t.closest('section')===d.c.closest('section')&&!(k!==2&&t.classList.contains('ok')))hit(k,+d.c.dataset.i,+t.dataset.t);else act(k)});
+addEventListener('pointercancel',()=>{if(dr){const k=+dr.c.dataset.k,o=dr.on;dr=null;if(o)act(k)}});
+main.addEventListener('click',e=>{if(skip){skip=false;return}
+ const c=e.target.closest('.chip');
+ if(c){const k=+c.dataset.k,i=+c.dataset.i;if(k===0)return hit(0,i);const old=sel;sel=old&&old.k===k&&old.i===i?null:{k,i};if(old&&old.k!==k)act(old.k);act(k);$(`#a${k+1} [data-i="${i}"]`).focus({preventScroll:true});if(sel)say(k,k===1?'Sekarang tekan nombor. Pilih pandangan Keseluruhan untuk melihat semua nombor.':k===2?'Sekarang tekan Pencegahan atau Baik pulih.':'Sekarang tekan bahaya yang sesuai.');return}
+ const f=e.target.closest('[data-f]');if(f){if(D3){D3.focus(+f.dataset.f);D3.el.scrollIntoView({block:'center'})}return}
+ const t=e.target.closest('.t');if(!t)return;const k=+t.closest('section').id[1]-1;
+ if(k===1&&D3&&(t.classList.contains('ok')||!sel||sel.k!==1)){D3.focus(+t.dataset.t);return}
+ if(k!==2&&t.classList.contains('ok'))return;
+ if(sel&&sel.k===k)hit(k,sel.i,+t.dataset.t);else if(!full(k))say(k,'Pilih satu kad dahulu.')});
+let sure=0;
+function restart(){const o=S.open;S=fresh();S.open=o;sel=null;$('#nama').value=$('#kelas').value='';$('#fb').textContent='';save();all();scrollTo(0,0)}
+$('#again').onclick=restart;$('#bk').onclick=()=>turn(S.pg-1);$('#nx').onclick=()=>turn(S.pg+1);$('#nav').onclick=e=>{const b=e.target.closest('[data-p]');if(b)turn(+b.dataset.p)};
+$('#reset').onclick=e=>{const b=e.currentTarget;if(sure){sure=0;b.textContent='Mula semula';restart()}else{sure=1;b.textContent='Tekan lagi untuk padam jawapan';setTimeout(()=>{sure=0;b.textContent='Mula semula'},4000)}};
+$('#open').onclick=()=>{S.open=!S.open;if(!can(S.pg))S.pg=0;save();all()};
+for(const f of['nama','kelas'])$('#'+f).oninput=e=>{S[f]=e.target.value;save()};
+const good=d=>d&&Array.isArray(d.p)&&d.p.length===4&&d.p.every((p,k)=>p.o?.length===A[k].items.length&&Array.isArray(p.done)&&Array.isArray(p.miss));
+function start(d){let s=good(d)?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(good(s))S=s;S.pg=Number.isInteger(S.pg)&&S.pg>0&&S.pg<6&&can(S.pg)?S.pg:0;$('#nama').value=S.nama||'';$('#kelas').value=S.kelas||'';all()}
+all();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>
